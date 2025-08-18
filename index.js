@@ -1,4 +1,5 @@
 import express from "express";
+import { version } from "react";
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -26,7 +27,7 @@ app.get("/countdown", (req, res) => {
     const hours = Math.floor((timeDiff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
     const minutes = Math.floor((timeDiff % (1000 * 60 * 60)) / (1000 * 60));
     const seconds = Math.floor((timeDiff % (1000 * 60)) / (1000));
-    res.json({ days, hours, minutes, seconds });
+    res.json({ days, hours, minutes, seconds, version: 1.0 });
 });
 
 app.listen(PORT, () => {
