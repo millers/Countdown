@@ -26,7 +26,7 @@ app.get("/countdown", (req, res) => {
     const hours = Math.floor((timeDiff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
     const minutes = Math.floor((timeDiff % (1000 * 60 * 60)) / (1000 * 60));
     const seconds = Math.floor((timeDiff % (1000 * 60)) / (1000));
-    res.json({ days, hours, minutes, seconds, test: 'hello' });
+    res.json({ days, hours, minutes, seconds });
 });
 
 app.listen(PORT, () => {
