@@ -2,11 +2,30 @@ GET http://localhost:3000/countdown?date=12-10-2025
 
 ###
 
+GET http://localhost:3000/countdown?date=2025-12-11
+
+###
+
 
 GET http://localhost:3000/date/countdown_display
 
 ###
 POST http://localhost:3000/date
+Content-Type: application/json
+
+{
+    "key": "countdown_display",
+    "target_date": "2025-12-25"
+}
+
+###
+
+
+GET http://192.168.0.114:3000/date/countdown_display
+
+###
+
+POST http://192.168.0.114:3000/date
 Content-Type: application/json
 
 {

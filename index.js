@@ -14,6 +14,7 @@ app.get("/", (req, res) => {
 
 
 const dateDiff = (targetDate) => {
+    console.log("Calculating date difference for target date:", targetDate);
     const now = new Date();
     const target = new Date(targetDate);
     const timeDiff = target - now;
@@ -61,7 +62,8 @@ app.get("/date/:key", async (req, res) => {
         if (dates.length === 0) {
             return res.status(404).send("No dates found for the provided key.");
         }
-        return res.json(dateDiff(dates));
+        console.log(dates);
+        return res.json(dateDiff(dates[0].target_date));
     } catch (error) {
         res.status(500).send("Internal Server Error");
     } 
